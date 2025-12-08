@@ -1,6 +1,6 @@
 metadata:
-  title: Emergency Order of Protection - Cook County Courthouse
-  short title: Emergency OP - Cook Courthouse
+  title: Emergency Order of Protection - Cook County courthouse
+  short title: Emergency OP - Cook courthouse
   comment: This program helps you ask the court to order someone to stop harming or threatening you or other household members. Email your forms to the court. For use only in Cook County.
   authors:
     - Matt Newsted
@@ -68,13 +68,9 @@ code: |
   sees_nav_bar
   snapshot_start
   instructions
-  cook_after_hours
-  cook_in_person
   accept_terms
   who_can_be_protected
   important_op_info
-  if in_cook == False:
-    not_in_cook
 
   nav.set_section('section_basic')
   set_progress(10)
@@ -333,18 +329,14 @@ code: |
 
   forms_assembling
   snapshot_forms
-  if filing_available:
-    get_docs_screen
+  get_docs_screen
+  self_preparation  
+  clerk_email_prep
+  if clerk_email_sent_ok:
+    snapshot_email
+    email_sent
   else:
-    get_docs_screen_event
-  if confirm_email_send_now:
-    self_preparation  
-    clerk_email_prep
-    if clerk_email_sent_ok:
-      snapshot_email
-      email_sent
-    else:
-      email_not_sent
+    email_not_sent
   ending_screen
 ---
 code: |
@@ -386,12 +378,15 @@ code: |
   reconsider('snapshot_interview_state')
   snapshot_email = True 
 ---
-reconsider: True
+# updated for in courthouse use
+#reconsider: True
 code: |
-  if current_datetime() > new_ah_open.minus(hours=1) and current_datetime() < new_ah_close:
-    filing_available = True
-  else:
-    filing_available = False  
+  filing_available = True
+  
+#  if current_datetime() > new_ah_open.minus(hours=1) and current_datetime() < new_ah_close:
+#    filing_available = True
+#  else:
+#    filing_available = False  
 ---
 # testing only
 id: test screen
@@ -441,28 +436,12 @@ question: |
   Email contents
 subquestion: |
   email subject:
-  % if preferred_contact == "phone":
-  Emergency Order of Protection Petition - ILAO Easy Form - ${ users[0].name.full() } v. ${other_parties[0].name.full()} - contact: ${ phone_number_formatted(safe_phone_number) }
-  % else:
-  Emergency Order of Protection Petition - ILAO Easy Form - ${ users[0].name.full() } v. ${other_parties[0].name.full()} - contact: ${ safe_email }
-  % endif  
+  Emergency Order of Protection Petition - ILAO Easy Form - ${ users[0].name.full() } v. ${other_parties[0].name.full()}
   
   [NEWLINE]
   Mail body: 
   ${ users[0].name.full() } is filing for a Petition for Order of Protection against ${other_parties[0].name.full()}.
-  
-  Petitioner safe email address: ${ safe_email }
-  
-  % if preferred_contact == "phone":
-  Petitioner safe phone number: ${ phone_number_formatted(safe_phone_number) }
-  
-  Petitioner prefers to be contacted by **phone**.
-  % else:
-  Petitioner safe phone number: none listed
-  
-  Petitioner prefers to be contacted by **email**.
-  % endif
-  
+    
   % if showifdef('self_preparation'):
   Prepared by: Petitioner
   % endif
@@ -547,11 +526,6 @@ subquestion: |
   
   * School or daycare information, and
   * How you want the court to restrict parenting time, if any.
-  
-  UPDATE - **Important:** To email your forms to the clerk for a remote hearing during after-hours, you also need:
-  
-  * A safe email address where the court coordinator can contact you, and
-  * A phone or computer where you can use Zoom for a remote video court hearing. [**Download the Zoom app**](https://zoom.us/download) before your after-hours court hearing.
 
   Set aside 15 to 30 minutes to finish this program. You can login and save your work to continue later. 
  
@@ -573,46 +547,21 @@ content: |
   
   Use [**Get Legal Help**](https://www.illinoislegalaid.org/get-legal-help) to find free or low-cost legal services in your area.
 ---
-id: cook after hours option
-continue button field: cook_after_hours
+id: jurisdiction
 question: |
-  Cook County after-hours court
+  Why do you want to file for an Order of Protection in ${ trial_court.address.county } County?
 subquestion: |
-  UPDATE or REMOVE this page as needed  
-  
-  **Cook County domestic violence courts have additional hours during nights and weekends.**
-  
-  Cook County after-hours court clerks and judges are available **only**:
+  Check all that apply.
+fields:
+  - no label: jurisdiction_type
+    datatype: checkboxes
+    choices:
+      - I live in ${ trial_court.address.county } County.: I live here
+      - The person I am filing against lives in ${ trial_court.address.county } County.: Respondent lives here
+      - The abuse took place in ${ trial_court.address.county } County.: Abuse was here
+      - I am in ${ trial_court.address.county } County to avoid abuse elsewhere.: Abuse was elsewhere
 
-  * Monday through Friday: 9:00 PM to 3:00 AM
-  * Saturday and Sunday: 1:00 PM to 6:00 PM
-  
-  **Note:** After-hours court is closed on [**Legal Court Holidays**](https://www.cookcountycourt.org/ABOUT-THE-COURT/Legal-Court-Holidays). 
-  
-  If you want to schedule a remote hearing during these limited hours, you will have the option to email your forms at the end of this program. **You must send the email when After-hours court is open or in the hour before it opens**.
-  
-  You can also use this program to make your forms and bring them to one of the Cook County courthouses during regular business hours.
-  
-  ${ collapse_template(cook_courthouse_location_help) } 
----
-id: cook in person options
-continue button field: cook_in_person
-question: |
-  More help in Cook County
-subquestion: |
-  UPDATE or REMOVE this page as needed  
 
-  If you want in-person help with filling out and filing the forms, visit any of the Cook County courthouses between 8:30 AM and 4:30 PM, Monday through Friday, excluding [**Legal Court Holidays**](https://www.cookcountycourt.org/ABOUT-THE-COURT/Legal-Court-Holidays).
-
-  ${ collapse_template(cook_courthouse_location_help) } 
-
-  You can also contact the Illinois Domestic Violence Hotline at 877-863-6338. They are available 24/7 and can help with:
-  
-  * Emergency transportation,
-  * Emergency housing,
-  * Safety planning, and
-  * Connection to advocates and attorneys.
----
 
 
 
@@ -628,7 +577,7 @@ subquestion: |
 
   **You will not receive an order from the court until you see a judge.**
 
-  **Note:** If you want to see an after-hours judge, click **Email your forms to the clerk**.
+  **Note:** If you want to see a judge today, click **Email your forms to the clerk**.
 
   ${ action_button_html(url_action('review_answers'), label=':edit: Make changes', color='success', size="md") }
   
@@ -638,7 +587,7 @@ subquestion: |
 
   ${ al_user_bundle.send_button_html(show_editable_checkbox=False) }
 
-  **Note:** If you want to see an after-hours judge, click **Email your forms to the clerk**.
+  **Note:** If you want to see a judge today, click **Email your forms to the clerk**.
   
   Thank you for using ILAO Easy Forms!
 under: |
@@ -743,25 +692,9 @@ content: |
 ---
 template: clerk_email
 subject: |
-  % if preferred_contact == "phone":
-  Emergency Order of Protection Petition - ILAO Easy Form - ${ users[0].name.full() } v. ${other_parties[0].name.full()} - contact: ${ phone_number_formatted(safe_phone_number) }
-  % else:
-  Emergency Order of Protection Petition - ILAO Easy Form - ${ users[0].name.full() } v. ${other_parties[0].name.full()} - contact: ${ safe_email }
-  % endif  
+  Emergency Order of Protection Petition - ILAO Easy Form - ${ users[0].name.full() } v. ${other_parties[0].name.full()}
 content: |
   ${ users[0].name.full() } is filing for a Petition for Order of Protection against ${other_parties[0].name.full()}.
-  
-  Petitioner safe email address: ${ safe_email }
-  
-  % if preferred_contact == "phone":
-  Petitioner safe phone number: ${ phone_number_formatted(safe_phone_number) }
-  
-  Petitioner prefers to be contacted by **phone**.
-  % else:
-  Petitioner safe phone number: none listed
-  
-  Petitioner prefers to be contacted by **email**.
-  % endif
 
   % if showifdef('self_preparation'):
   Prepared by: Petitioner
@@ -830,7 +763,7 @@ content: |
   % endif
 ---
 code: |
-  recipient = get_config('cook after hours email')
+  recipient = get_config('cook courthouse email')
   clerk_email_sent_ok = al_court_bundle.send_email(to=recipient, template=clerk_email) 
 ---
 id: preparer help info
@@ -933,34 +866,13 @@ continue button label: "Submit"
 question: |
   Email forms to the clerk
 subquestion: |
-  Fill in these fields and click **Submit** to send your forms to the after-hours clerk. The phone number and email address you enter on this screen **will not** appear on your court forms.
- 
-  Next available after-hours court:  
-  % if new_ah_open.dow > 5:
-  **${ format_datetime(new_ah_open, format='EEEE, MMMM d, yyyy, h:mm a')} to ${ format_datetime(new_ah_close, format='h:mm a')}**
-  % else:
-  **${ format_datetime(new_ah_open, format='EEEE, MMMM d, yyyy, h:mm a')} to ${ format_datetime(new_ah_close, format='EEEE, MMMM d, yyyy, h:mm a')}**
-  % endif
-  
-  If you send your forms at other times, the clerk may not see your forms. **You must send the email when After-hours court is open or in the hour before it opens.**
+  Fill in these fields and click **Submit** to send your forms to the clerk.
 
-  **Note:** It may take up to an hour or longer after you email your forms before a judge is ready to see you. Court staff will provide you with the after-hours Zoom information when it is time for your hearing. If you are not available when they contact you, you will have to reschedule. Call the [**Illinois Domestic Violence Hotline**](https://the-network.org/get-help/) at 877-863-6338 (877-TO END DV) to talk with an advocate.
+  **Note:** It may take up to an hour after you email your forms before a judge is ready to see you. 
 
-  For information about your next court date after today's after-hours hearing, see the "Next Steps" document. This is with your downloadble forms.
+  For information about your next court date after today's hearing, see the "Next Steps" document. This is with your downloadble forms.
   
 fields:
-  - How do you want to be contacted about the remote hearing?: preferred_contact
-    input type: radio
-    choices:
-      - Phone (preferred): phone
-      - Email: email
-  - Safe phone number: safe_phone_number
-    datatype: al_international_phone
-    show if:
-      variable: preferred_contact
-      is: "phone"
-  - Safe email address (required for after-hours hearing): safe_email    
-    datatype: email
   - Notes for the clerk (optional): notes_to_clerk
     input type: area
     rows: 3
@@ -1051,7 +963,7 @@ question: |
 subquestion: |
   **Your forms were sent to the clerk.**
   
-  If you sent them during an after-hours court session or in the hour before, they will contact you to set up a court hearing with the judge. If you sent them outside of that time frame, you may need to follow up.
+  UPDATE: add instructions about how to proceed...
 
   **Important:** Read the "Next steps" document for what to do next. 
 
