@@ -18,7 +18,7 @@ modules:
 default screen parts:
   under: |
     ###### **Need help filling out your forms?**  
-    ###### Visit the Help Desk in suite 1400. They can connect you with an advocate, a member of the clerk's team, or a Litigant Services Associate (LSA).
+    ###### Visit the Help Desk. They can connect you with an advocate, a member of the clerk's team, or a Litigant Services Associate (LSA).
     % if not user_logged_in():
     
     [${fa_icon("sign-in-alt", color="#0079d0", size="sm")} **Sign in**](${url_of('login', next=interview_url())}) or [**create**](${url_of('register', next=interview_url())}) an ILAO Easy Form account to save your progress (optional).
@@ -592,7 +592,7 @@ subquestion: |
   Thank you for using ILAO Easy Forms!
 under: |
   ###### **Need help filling out your forms?**  
-  ###### Visit the Help Desk in suite 1400. They can connect you with an advocate, a member of the clerk's team, or a Litigant Services Associate (LSA).
+  ###### Visit the Help Desk. They can connect you with an advocate, a member of the clerk's team, or a Litigant Services Associate (LSA).
   % if not user_logged_in():
   
   [${fa_icon("sign-in-alt", color="#0079d0", size="sm")} Sign-in](${url_of('login', next=interview_url())}) or [create](${url_of('register', next=interview_url())}) an ILAO Easy Form account to save your progress (optional).
@@ -626,7 +626,7 @@ subquestion: |
 event: get_docs_screen_event
 under: |
   ###### **Need help filling out your forms?**  
-  ###### Visit the Help Desk in suite 1400. They can connect you with an advocate, a member of the clerk's team, or a Litigant Services Associate (LSA).
+  ###### Visit the Help Desk. They can connect you with an advocate, a member of the clerk's team, or a Litigant Services Associate (LSA).
   % if not user_logged_in():
   
   [${fa_icon("sign-in-alt", color="#0079d0", size="sm")} Sign-in](${url_of('login', next=interview_url())}) or [create](${url_of('register', next=interview_url())}) an ILAO Easy Form account to save your progress (optional).
@@ -668,7 +668,7 @@ subquestion: |
   Thank you for using ILAO Easy Forms!
 under: |
   ###### **Need help filling out your forms?**  
-  ###### Visit the Help Desk in suite 1400. They can connect you with an advocate, a member of the clerk's team, or a Litigant Services Associate (LSA).
+  ###### Visit the Help Desk. They can connect you with an advocate, a member of the clerk's team, or a Litigant Services Associate (LSA).
   % if not user_logged_in():
   
   [${fa_icon("sign-in-alt", color="#0079d0", size="sm")} Sign-in](${url_of('login', next=interview_url())}) or [create](${url_of('register', next=interview_url())}) an ILAO Easy Form account to save your progress (optional).
@@ -868,8 +868,8 @@ question: |
 subquestion: |
   Fill in these fields and click **Submit** to send your forms to the clerk.
 
-  **Note:** It may take up to an hour after you email your forms before a judge is ready to see you. 
-
+  **Note:** After you email your forms to the clerk, there will be a waiting period for processing before a judge is available to hear your petition. See the Help Desk for updates.
+  
   For information about your next court date after today's hearing, see the "Next Steps" document. This is with your downloadble forms.
   
 fields:
@@ -974,7 +974,7 @@ subquestion: |
   Thank you for using ILAO Easy Forms!
 under: |
   ###### **Need help filling out your forms?**  
-  ###### Visit the Help Desk in suite 1400. They can connect you with an advocate, a member of the clerk's team, or a Litigant Services Associate (LSA).
+  ###### Visit the Help Desk. They can connect you with an advocate, a member of the clerk's team, or a Litigant Services Associate (LSA).
   % if not user_logged_in():
   
   [${fa_icon("sign-in-alt", color="#0079d0", size="sm")} Sign-in](${url_of('login', next=interview_url())}) or [create](${url_of('register', next=interview_url())}) an ILAO Easy Form account to save your progress (optional).
@@ -995,7 +995,7 @@ subquestion: |
   Thank you for using ILAO Easy Forms!
 under: |
   ###### **Need help filling out your forms?**  
-  ###### Visit the Help Desk in suite 1400. They can connect you with an advocate, a member of the clerk's team, or a Litigant Services Associate (LSA).
+  ###### Visit the Help Desk. They can connect you with an advocate, a member of the clerk's team, or a Litigant Services Associate (LSA).
   % if not user_logged_in():
   
   [${fa_icon("sign-in-alt", color="#0079d0", size="sm")} Sign-in](${url_of('login', next=interview_url())}) or [create](${url_of('register', next=interview_url())}) an ILAO Easy Form account to save your progress (optional).
