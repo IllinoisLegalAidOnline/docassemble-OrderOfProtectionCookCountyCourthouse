@@ -1,7 +1,7 @@
 metadata:
-  title: Emergency Order of Protection - Cook County courthouse
-  short title: Emergency OP - Cook courthouse
-  comment: This program helps you ask the court to order someone to stop harming or threatening you or other household members. Email your forms to the court. For use only in Cook County.
+  title: Petition for Orders of Protection
+  short title: Order of Protection
+  comment: This program helps you ask the court to order someone to stop harming or threatening you or other household members. For use only in Cook County courthouses.
   authors:
     - Matt Newsted
 ---
@@ -401,9 +401,9 @@ code: |
 id: welcome
 continue button field: sees_nav_bar
 question: |
-  Order of Protection - Cook County Courthouse
+  Petition for Orders of Protection
 subquestion: |
-  Welcome to Illinois Legal Aid Online's **Order of Protection - Cook County Courthouse** Easy Form.
+  Welcome to Illinois Legal Aid Online's **Petition for Orders of Protection** Easy Form.
 
   This program makes forms that help you ask the court to order someone to stop harming or threatening you, your children, or other household members. The Order of Protection can also require the abuser to stay away from other protected people and locations.
   
@@ -583,10 +583,7 @@ fields:
       - No, I will sign my forms later.: False
 terms:
   - "e-signature": |
-      An e-signature is an electronic signature. It is a digital version of a signature that has the same effect as a hand-written signature. 
-
-
-
+      An e-signature is an electronic signature. It is a digital version of a signature that has the same effect as a hand-written signature.
 ---
 id: get docs screen
 event: get_docs_screen
@@ -633,7 +630,7 @@ content: |
 ---
 template: clerk_email
 subject: |
-  Emergency Order of Protection Petition - Sent from Screening Suite 1400 - ILAO Easy Form - ${ users[0].name.full() } v. ${other_parties[0].name.full()}
+  Petition for Order of Protection - Sent from Screening Suite 1400 - ILAO Easy Form - ${ users[0].name.full() } v. ${other_parties[0].name.full()}
 content: |
   ${ users[0].name.full() } is filing for a Petition for Order of Protection against ${other_parties[0].name.full()}. This was emailed by the Petitioner from Screening Suite 1400.
 
