@@ -1,5 +1,5 @@
 metadata:
-  title: Petition for Orders of Protection
+  title: Petition for Order of Protection
   short title: Order of Protection
   comment: This program helps you ask the court to order someone to stop harming or threatening you or other household members. For use only in Cook County courthouses.
   authors:
@@ -37,7 +37,7 @@ default screen parts:
     % endif
 ---
 code: |
-  ilao_easy_form_title = "Order of Protection - Cook County Courthouse"
+  ilao_easy_form_title = "Petition for Order of Protection"
   ilao_easy_form_url = "[No ILAO launch page]"
   form_name = "Order of Protection"
   al_form_type = 'new_case'
@@ -401,9 +401,9 @@ code: |
 id: welcome
 continue button field: sees_nav_bar
 question: |
-  Petition for Orders of Protection
+  Petition for Order of Protection
 subquestion: |
-  Welcome to Illinois Legal Aid Online's **Petition for Orders of Protection** Easy Form.
+  Welcome to Illinois Legal Aid Online's **Petition for Order of Protection** Easy Form.
 
   This program makes forms that help you ask the court to order someone to stop harming or threatening you, your children, or other household members. The Order of Protection can also require the abuser to stay away from other protected people and locations.
   
